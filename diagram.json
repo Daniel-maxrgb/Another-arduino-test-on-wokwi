@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 100, "left": 0, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -150, "left": 0, "attrs": { "pins": "4bit" } },
+    { "type": "wokwi-ds18b20", "id": "temp1", "top": 100, "left": 320, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 42.35,
+      "left": 316.8,
+      "attrs": { "value": "4700" }
+    }
+  ],
+  "connections": [
+    [ "lcd1:VSS", "uno:GND.1", "black", [] ],
+    [ "lcd1:VDD", "uno:5V", "red", [] ],
+    [ "lcd1:V0", "uno:GND.1", "black", [] ],
+    [ "lcd1:RS", "uno:12", "green", [] ],
+    [ "lcd1:RW", "uno:GND.1", "black", [] ],
+    [ "lcd1:E", "uno:11", "green", [] ],
+    [ "lcd1:D4", "uno:5", "green", [] ],
+    [ "lcd1:D5", "uno:4", "green", [] ],
+    [ "lcd1:D6", "uno:3", "green", [] ],
+    [ "lcd1:D7", "uno:2", "green", [] ],
+    [ "lcd1:A", "uno:5V", "red", [] ],
+    [ "lcd1:K", "uno:GND.1", "black", [] ],
+    [ "temp1:GND", "uno:GND.2", "black", [] ],
+    [ "temp1:VCC", "uno:5V", "red", [] ],
+    [ "temp1:DQ", "uno:8", "yellow", [] ],
+    [ "r1:1", "temp1:DQ", "yellow", [] ],
+    [ "r1:2", "uno:5V", "red", [] ]
+  ],
+  "dependencies": {}
+}
